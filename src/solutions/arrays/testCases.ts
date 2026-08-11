@@ -1,4 +1,6 @@
 import { largestElementSuite } from './test-suites/largestElement.suite.ts';
+import { leftRotateByDSuite } from './test-suites/leftRotateByD.suite.ts';
+import { leftRotateByOneSuite } from './test-suites/leftRotateByOne.suite.ts';
 import { linearSearchSuite } from './test-suites/linearSearch.suite.ts';
 import { maxConsecutiveOnesSuite } from './test-suites/maxConsecutiveOnes.suite.ts';
 import { secondLargestElementSuite } from './test-suites/secondLargestElement.suite.ts';
@@ -12,6 +14,8 @@ const arrayQuestionSuites: QuestionTestSuite[] = [
   largestElementSuite,
   secondLargestElementSuite,
   maxConsecutiveOnesSuite,
+  leftRotateByOneSuite,
+  leftRotateByDSuite,
 ];
 
 const testSuitesByQuestion: Record<string, TestSuite> = Object.fromEntries(
