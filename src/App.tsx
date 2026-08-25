@@ -57,7 +57,7 @@ function App() {
     <div className="app">
       <aside className="sidebar">
         <div className="sidebar-header">
-          <h1>Coding Notes</h1>
+          <h1>SwapCode</h1>
         </div>
         <nav role="list">
           {topics.map((topic) => (
