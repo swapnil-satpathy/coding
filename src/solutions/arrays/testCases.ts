@@ -13,6 +13,16 @@ import { leadersInAnArraySuite } from './test-suites/leadersInAnArray.suite.ts';
 import { rearrangeArrayElementsBySignSuite } from './test-suites/rearrangeArrayElementsBySign.suite.ts';
 import { findSpiralOfAMatrixSuite } from './test-suites/findSpiralOfAMatrix.suite.ts';
 import { pascalTriangleSuite } from './test-suites/pascalTriangle.suite.ts';
+import { binarySearchSuite } from '../binary-search/test-suites/search.suite.ts';
+import { lowerBoundSuite } from '../binary-search/test-suites/lowerBound.suite.ts';
+import { upperBoundSuite } from '../binary-search/test-suites/upperBound.suite.ts';
+import { floorAndCeilSuite } from '../binary-search/test-suites/floorAndCeil.suite.ts';
+import { firstAndLastOccurrenceSuite } from '../binary-search/test-suites/firstAndLastOccurrence.suite.ts';
+import { searchInSortedRotatedArraySuite } from '../binary-search/test-suites/searchInSortedRotatedArray.suite.ts';
+import { findMinimumInRotatedSortedArraySuite } from '../binary-search/test-suites/findMinimumInRotatedSortedArray.suite.ts';
+import { findPeakElementSuite } from '../binary-search/test-suites/findPeakElement.suite.ts';
+import { findSmallestDivisorSuite } from '../binary-search/test-suites/findSmallestDivisor.suite.ts';
+import { kokoEatingBananasSuite } from '../binary-search/test-suites/kokoEatingBananas.suite.ts';
 import { executeTestSuite } from './testCases.runner.ts';
 import type { QuestionTestSuite, TestCaseResult, TestSuite } from './testCases.types';
 
@@ -34,6 +44,16 @@ const arrayQuestionSuites: QuestionTestSuite[] = [
   rearrangeArrayElementsBySignSuite,
   findSpiralOfAMatrixSuite,
   pascalTriangleSuite,
+  binarySearchSuite,
+  lowerBoundSuite,
+  upperBoundSuite,
+  floorAndCeilSuite,
+  firstAndLastOccurrenceSuite,
+  searchInSortedRotatedArraySuite,
+  findMinimumInRotatedSortedArraySuite,
+  findPeakElementSuite,
+  findSmallestDivisorSuite,
+  kokoEatingBananasSuite,
 ];
 
 const testSuitesByQuestion: Record<string, TestSuite> = Object.fromEntries(
