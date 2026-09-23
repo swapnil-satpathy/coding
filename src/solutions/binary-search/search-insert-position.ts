@@ -7,11 +7,9 @@ export const searchInsertPosition = (arr: number[], value: number): number => {
 	let answer = arr.length;
 	let left = 0;
 	let right = answer - 1;
-	while(left <= right) {
+	while (left <= right) {
 		const mid = Math.floor(left + (right - left) / 2);
-		if(arr[mid] === value) {
-			return mid;
-		} else if(value < arr[mid]) {
+		if (value <= arr[mid]) {
 			answer = mid;
 			right = mid - 1;
 		} else {

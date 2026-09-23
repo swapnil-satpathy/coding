@@ -23,6 +23,11 @@ import { findMinimumInRotatedSortedArraySuite } from '../binary-search/test-suit
 import { findPeakElementSuite } from '../binary-search/test-suites/findPeakElement.suite.ts';
 import { findSmallestDivisorSuite } from '../binary-search/test-suites/findSmallestDivisor.suite.ts';
 import { kokoEatingBananasSuite } from '../binary-search/test-suites/kokoEatingBananas.suite.ts';
+import { searchInsertPositionSuite } from '../binary-search/test-suites/searchInsertPosition.suite.ts';
+import { findSquareRootSuite } from '../binary-search/test-suites/findSquareRoot.suite.ts';
+import { findNthRootSuite } from '../binary-search/test-suites/findNthRoot.suite.ts';
+import { searchInSortedRotatedArrayDuplicateElementsSuite } from '../binary-search/test-suites/searchInSortedRotatedArrayDuplicateElements.suite.ts';
+import { findRowWithMaxOnesSuite } from '../binary-search/test-suites/findRowWithMaxOnes.suite.ts';
 import { executeTestSuite } from './testCases.runner.ts';
 import type { QuestionTestSuite, TestCaseResult, TestSuite } from './testCases.types';
 
@@ -54,6 +59,11 @@ const arrayQuestionSuites: QuestionTestSuite[] = [
   findPeakElementSuite,
   findSmallestDivisorSuite,
   kokoEatingBananasSuite,
+  searchInsertPositionSuite,
+  findSquareRootSuite,
+  findNthRootSuite,
+  searchInSortedRotatedArrayDuplicateElementsSuite,
+  findRowWithMaxOnesSuite,
 ];
 
 const testSuitesByQuestion: Record<string, TestSuite> = Object.fromEntries(

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { topics } from './data/topics'
 import type { Topic, Question } from './data/topics'
 import SolutionPage from './SolutionPage'
+import NotesPage from './NotesPage'
 import './App.css'
 
 function getInitialSelection(): { topic: Topic; question: Question | null } {
@@ -27,6 +28,7 @@ function App() {
   const initialSelection = getInitialSelection()
   const [activeTopic, setActiveTopic] = useState<Topic>(initialSelection.topic)
   const [activeQuestion, setActiveQuestion] = useState<Question | null>(initialSelection.question)
+  const [showNotes, setShowNotes] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -47,10 +49,12 @@ function App() {
   function handleTopicClick(topic: Topic) {
     setActiveTopic(topic)
     setActiveQuestion(null)
+    setShowNotes(false)
   }
 
   function handleQuestionClick(question: Question) {
     setActiveQuestion(question)
+    setShowNotes(false)
   }
 
   return (
@@ -74,7 +78,13 @@ function App() {
         </nav>
       </aside>
 
-      {activeQuestion ? (
+      {showNotes ? (
+        <NotesPage
+          topicId={activeTopic.id}
+          topicName={activeTopic.name}
+          onBack={() => setShowNotes(false)}
+        />
+      ) : activeQuestion ? (
         <SolutionPage
           questionKey={activeQuestion.key}
           question={activeQuestion.question}
@@ -85,6 +95,16 @@ function App() {
       ) : (
         <main className="content">
           <h2 className="topic-title">{activeTopic.name}</h2>
+          <button className="notes-tab" onClick={() => setShowNotes(true)}>
+            <span>
+              <span className="notes-tab-mark">✦</span>
+              <span className="notes-tab-copy">
+                <strong>Notes</strong>
+                <small>Open your {activeTopic.name} notepad</small>
+              </span>
+            </span>
+            <span className="notes-tab-arrow">→</span>
+          </button>
           <ul className="question-list">
             {activeTopic.questions.map((q: Question, i: number) => (
               <li key={q.id}>
